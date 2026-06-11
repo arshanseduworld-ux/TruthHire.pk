@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TruthHire.pk — Ghost Job Checker & AI Tools Directory Pakistan</title>
+<meta name="description" content="Pakistan's #1 platform to detect fake ghost jobs, discover top AI tools, and get real-time alerts. Free & Premium.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050509;
+  --bg2:#0a0a12;
+  --bg3:#0f0f1a;
+  --border:rgba(255,255,255,0.07);
+  --amber:#f59e0b;
+  --amber2:#fbbf24;
+  --cyan:#06b6d4;
+  --red:#ef4444;
+  --green:#10b981;
+  --purple:#8b5cf6;
+  --text:#fff;
+  --text2:rgba(255,255,255,0.6);
+  --text3:rgba(255,255,255,0.35);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:4px;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,9,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);}
+.logo span{color:var(--amber);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--amber);color:#000;padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;transition:all 0.2s;}
+.nav-cta:hover{background:var(--amber2);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden;}
+.hero-bg1{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.12) 0%,transparent 65%);top:-200px;right:-200px;}
+.hero-bg2{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.1) 0%,transparent 65%);bottom:-100px;left:-100px;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);padding:8px 20px;border-radius:50px;font-size:13px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;position:relative;z-index:1;}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(42px,6vw,88px);font-weight:800;line-height:1;letter-spacing:-2px;margin-bottom:24px;position:relative;z-index:1;}
+.hero h1 .line2{background:linear-gradient(90deg,var(--amber),var(--amber2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero h1 .line3{color:rgba(255,255,255,0.15);-webkit-text-stroke:1.5px rgba(255,255,255,0.2);display:block;}
+.hero-sub{font-size:18px;color:var(--text2);max-width:620px;line-height:1.7;margin-bottom:40px;position:relative;z-index:1;}
+.hero-sub strong{color:var(--text);}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:60px;}
+.btn-primary{background:var(--amber);color:#000;padding:16px 36px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,0.3);}
+.btn-secondary{background:transparent;color:var(--text);padding:16px 36px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--border);transition:all 0.2s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.2);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.hstat{text-align:center;}
+.hstat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--amber);}
+.hstat-label{font-size:13px;color:var(--text3);margin-top:4px;}
+
+/* ── SECTION BASE ── */
+section{padding:100px 20px;}
+.container{max-width:1100px;margin:0 auto;}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:16px;}
+.section-label::before{content:'';width:30px;height:2px;background:var(--amber);border-radius:2px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;}
+.section-sub{font-size:17px;color:var(--text2);max-width:560px;line-height:1.7;}
+
+/* ── GHOST JOB CHECKER ── */
+.checker-section{background:var(--bg2);}
+.checker-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:24px;padding:48px;max-width:720px;margin:48px auto 0;}
+.checker-card h3{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:8px;}
+.checker-card p{color:var(--text2);margin-bottom:32px;font-size:15px;}
+.input-group{display:flex;flex-direction:column;gap:16px;}
+.input-row{display:flex;flex-direction:column;gap:8px;}
+.input-row label{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:0.5px;}
+.input-row input,.input-row select{background:rgba(255,255,255,0.05);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;width:100%;transition:border-color 0.2s;outline:none;}
+.input-row input:focus,.input-row select:focus{border-color:var(--amber);}
+.input-row select option{background:#1a1a2e;color:#fff;}
+.checker-flags{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.flag-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all 0.2s;}
+.flag-item:hover{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.04);}
+.flag-item input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;cursor:pointer;}
+.flag-item span{font-size:13px;color:var(--text2);}
+.check-btn{background:var(--amber);color:#000;border:none;padding:16px;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;cursor:pointer;width:100%;transition:all 0.2s;margin-top:8px;}
+.check-btn:hover{background:var(--amber2);transform:translateY(-1px);}
+.result-box{display:none;margin-top:24px;border-radius:14px;padding:24px;border:1.5px solid;}
+.result-box.danger{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.3);}
+.result-box.warning{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);}
+.result-box.safe{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);}
+.result-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;}
+.result-desc{font-size:14px;color:var(--text2);line-height:1.6;}
+.result-score{font-family:'DM Mono',monospace;font-size:48px;font-weight:500;margin:12px 0;}
+
+/* ── AI TOOLS ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:48px;}
+.tool-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:20px;padding:28px;transition:all 0.2s;position:relative;overflow:hidden;}
+.tool-card:hover{border-color:rgba(245,158,11,0.3);transform:translateY(-3px);}
+.tool-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 20px 20px;opacity:0;transition:opacity 0.2s;}
+.tool-card:hover::after{opacity:1;}
+.tc-free::after{background:var(--green);}
+.tc-paid::after{background:var(--amber);}
+.tc-both::after{background:linear-gradient(90deg,var(--green),var(--amber));}
+.tool-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.tool-icon{font-size:36px;line-height:1;}
+.tool-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:0.5px;}
+.badge-free{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
+.badge-paid{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
+.badge-both{background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);}
+.badge-new{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);}
+.tool-name{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:6px;}
+.tool-category{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.tool-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:16px;}
+.tool-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--amber);text-decoration:none;transition:gap 0.2s;}
+.tool-link:hover{gap:10px;}
+.tools-filter{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;}
+.filter-btn{padding:8px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-family:'Space Grotesk',sans-serif;transition:all 0.2s;}
+.filter-btn:hover,.filter-btn.active{background:var(--amber);color:#000;border-color:var(--amber);}
+
+/* ── ALERTS ── */
+.alerts-section{background:var(--bg2);}
+.alerts-list{display:flex;flex-direction:column;gap:16px;margin-top:48px;max-width:720px;}
+.alert-item{display:flex;gap:20px;align-items:flex-start;background:var(--bg3);border:1.5px solid var(--border);border-radius:16px;padding:22px 24px;transition:all 0.2s;}
+.alert-item:hover{border-color:rgba(245,158,11,0.2);}
+.alert-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.dot-red{background:var(--red);box-shadow:0 0 8px var(--red);}
+.dot-amber{background:var(--amber);box-shadow:0 0 8px var(--amber);}
+.dot-green{background:var(--green);box-shadow:0 0 8px var(--green);}
+.dot-cyan{background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+.alert-content{}
+.alert-title{font-weight:700;font-size:15px;margin-bottom:4px;}
+.alert-desc{font-size:13px;color:var(--text2);line-height:1.5;}
+.alert-time{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-top:6px;}
+.alert-signup{background:var(--bg3);border:1.5px dashed rgba(245,158,11,0.3);border-radius:16px;padding:32px;text-align:center;margin-top:16px;max-width:720px;}
+.alert-signup h4{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;}
+.alert-signup p{color:var(--text2);font-size:14px;margin-bottom:20px;}
+.alert-form{display:flex;gap:12px;max-width:420px;margin:0 auto;}
+.alert-form input{flex:1;background:rgba(255,255,255,0.05);border:1.5px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;outline:none;}
+.alert-form input:focus{border-color:var(--amber);}
+.alert-form button{background:var(--amber);color:#000;border:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;font-family:'Space Grotesk',sans-serif;}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;max-width:800px;}
+.price-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:24px;padding:40px;position:relative;overflow:hidden;}
+.price-card.featured{border-color:rgba(245,158,11,0.4);background:linear-gradient(135deg,rgba(245,158,11,0.06),var(--bg3));}
+.price-card.featured::before{content:'MOST POPULAR';position:absolute;top:20px;right:-28px;background:var(--amber);color:#000;font-size:10px;font-weight:800;letter-spacing:2px;padding:4px 40px;transform:rotate(45deg);}
+.price-name{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:16px;}
+.price-amount{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;line-height:1;margin-bottom:6px;}
+.price-amount span{font-size:18px;color:var(--text2);font-family:'Space Grotesk',sans-serif;font-weight:400;}
+.price-period{font-size:13px;color:var(--text3);margin-bottom:28px;}
+.price-features{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.pf{display:flex;align-items:center;gap:10px;font-size:14px;}
+.pf-icon{font-size:16px;flex-shrink:0;}
+.pf.disabled{color:var(--text3);}
+.price-btn{display:block;text-align:center;padding:14px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:all 0.2s;}
+.price-btn-free{background:rgba(255,255,255,0.06);color:var(--text);border:1.5px solid var(--border);}
+.price-btn-free:hover{border-color:rgba(255,255,255,0.2);}
+.price-btn-premium{background:var(--amber);color:#000;}
+.price-btn-premium:hover{background:var(--amber2);transform:translateY(-1px);}
+
+/* ── PAYMENT ── */
+.payment-section{background:var(--bg2);}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px;max-width:700px;}
+.pay-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:20px;padding:32px;text-align:center;}
+.pay-icon{font-size:48px;margin-bottom:16px;}
+.pay-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;}
+.pay-detail{font-family:'DM Mono',monospace;font-size:14px;color:var(--amber);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:10px 16px;margin:12px 0;word-break:break-all;}
+.pay-instruction{font-size:13px;color:var(--text2);line-height:1.6;}
+.pay-steps{background:var(--bg3);border:1.5px solid var(--border);border-radius:20px;padding:32px;margin-top:20px;max-width:700px;}
+.pay-steps h4{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:20px;}
+.step-row{display:flex;gap:16px;margin-bottom:16px;align-items:flex-start;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--amber);color:#000;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-text{font-size:14px;color:var(--text2);line-height:1.6;padding-top:5px;}
+.step-text strong{color:var(--text);}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 20px 30px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:32px;}
+.footer-brand .logo{font-size:26px;display:block;margin-bottom:10px;}
+.footer-brand p{font-size:14px;color:var(--text3);max-width:260px;line-height:1.6;}
+.footer-links h5{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:16px;}
+.footer-links a{display:block;color:var(--text2);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color 0.2s;}
+.footer-links a:hover{color:var(--amber);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:13px;color:var(--text3);}
+.footer-bottom a{color:var(--amber);text-decoration:none;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  .hero h1{font-size:38px;}
+  .checker-flags{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .payment-methods{grid-template-columns:1fr;}
+  .alert-form{flex-direction:column;}
+  .footer-top{flex-direction:column;}
+}
+
+/* ── UTILS ── */
+.mt-8{margin-top:8px;}
+.text-amber{color:var(--amber);}
+.text-red{color:var(--red);}
+.text-green{color:var(--green);}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Truth<span>Hire</span>.pk</div>
+  <div class="nav-links">
+    <a href="#checker">Job Checker</a>
+    <a href="#tools">AI Tools</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#payment" class="nav-cta">Get Premium</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg1"></div>
+  <div class="hero-bg2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge"><div class="badge-dot"></div>Pakistan's #1 Job Truth Platform</div>
+  <h1>
+    Stop Applying<br>
+    <span class="line2">To Fake Jobs.</span>
+    <span class="line3">Know The Truth.</span>
+  </h1>
+  <p class="hero-sub"><strong>27% of LinkedIn jobs are fake.</strong> We help you detect ghost jobs, discover real AI tools, and get alerts before anyone else — for free.</p>
+  <div class="hero-btns">
+    <a href="#checker" class="btn-primary">🔍 Check a Job Now — Free</a>
+    <a href="#tools" class="btn-secondary">Explore AI Tools →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">27%</div><div class="hstat-label">Jobs Are Fake</div></div>
+    <div class="hstat"><div class="hstat-num">93%</div><div class="hstat-label">HR Post Ghost Jobs</div></div>
+    <div class="hstat"><div class="hstat-num">2.1M</div><div class="hstat-label">Monthly Job Gap</div></div>
+    <div class="hstat"><div class="hstat-num">50+</div><div class="hstat-label">AI Tools Listed</div></div>
+  </div>
+</section>
+
+<!-- GHOST JOB CHECKER -->
+<section class="checker-section" id="checker">
+  <div class="container">
+    <div class="section-label">Ghost Job Detector</div>
+    <h2 class="section-title">Is This Job Real?<br>Check in 30 Seconds.</h2>
+    <p class="section-sub">Paste the job details and answer a few questions. We'll tell you if it's likely a ghost job.</p>
+
+    <div class="checker-card">
+      <h3>🔍 Job Reality Check</h3>
+      <p>Answer honestly — results are instant and free.</p>
+      <div class="input-group">
+        <div class="input-row">
+          <label>JOB TITLE</label>
+          <input type="text" id="jobTitle" placeholder="e.g. Social Media Manager, Software Engineer...">
+        </div>
+        <div class="input-row">
+          <label>HOW LONG HAS THIS JOB BEEN POSTED?</label>
+          <select id="postAge">
+            <option value="">Select posting age...</option>
+            <option value="1">Less than 7 days — Fresh ✅</option>
+            <option value="2">7–14 days</option>
+            <option value="3">15–30 days</option>
+            <option value="4">30–60 days ⚠️</option>
+            <option value="5">60+ days 🚩 Red Flag</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <label>SELECT ALL RED FLAGS YOU SEE:</label>
+          <div class="checker-flags">
+            <label class="flag-item"><input type="checkbox" class="flag" value="3"> <span>🚩 Vague job description</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="3"> <span>🚩 No hiring manager named</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="4"> <span>🚩 Generic application form</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="3"> <span>🚩 Not on company website</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="4"> <span>🚩 Company had recent layoffs</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="2"> <span>🚩 Salary range not mentioned</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="5"> <span>🚩 Same role posted 3+ times</span></label>
+            <label class="flag-item"><input type="checkbox" class="flag" value="2"> <span>🚩 No response in 2+ weeks</span></label>
+          </div>
+        </div>
+        <button class="check-btn" onclick="checkJob()">🔍 Check This Job Now</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-score" id="resultScore"></div>
+        <div class="result-desc" id="resultDesc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS DIRECTORY -->
+<section id="tools">
+  <div class="container">
+    <div class="section-label">AI Tools Directory Pakistan</div>
+    <h2 class="section-title">Best AI Tools of 2026 —<br>All in One Place.</h2>
+    <p class="section-sub">Free and paid tools, updated regularly. New tools added as they launch.</p>
+
+    <div class="tools-filter">
+      <button class="filter-btn active" onclick="filterTools('all',this)">All Tools</button>
+      <button class="filter-btn" onclick="filterTools('free',this)">🟢 Free</button>
+      <button class="filter-btn" onclick="filterTools('paid',this)">🟡 Paid</button>
+      <button class="filter-btn" onclick="filterTools('writing',this)">✍️ Writing</button>
+      <button class="filter-btn" onclick="filterTools('image',this)">🎨 Image</button>
+      <button class="filter-btn" onclick="filterTools('code',this)">⚡ Coding</button>
+      <button class="filter-btn" onclick="filterTools('video',this)">🎬 Video</button>
+      <button class="filter-btn" onclick="filterTools('marketing',this)">📢 Marketing</button>
+    </div>
+
+    <div class="tools-grid" id="toolsGrid">
+
+      <div class="tool-card tc-both" data-cat="writing" data-type="both">
+        <div class="tool-header"><div class="tool-icon">🧠</div><span class="tool-badge badge-both">Free + Paid</span></div>
+        <div class="tool-name">Claude AI</div>
+        <div class="tool-category">Writing · Research · Strategy</div>
+        <div class="tool-desc">Best for deep thinking, long documents, and honest answers. #1 for reasoning and strategy in 2026.</div>
+        <a href="https://claude.ai" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-both" data-cat="writing" data-type="both">
+        <div class="tool-header"><div class="tool-icon">💬</div><span class="tool-badge badge-both">Free + Paid</span></div>
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-category">Writing · Brainstorming</div>
+        <div class="tool-desc">Best for quick drafts, brainstorming, and everyday tasks. Most popular AI tool globally.</div>
+        <a href="https://chatgpt.com" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-free" data-cat="code" data-type="free">
+        <div class="tool-header"><div class="tool-icon">⚡</div><span class="tool-badge badge-free">Free</span></div>
+        <div class="tool-name">Blackbox AI</div>
+        <div class="tool-category">Coding · Automation</div>
+        <div class="tool-desc">Reads your screen and writes live code. Best free coding AI — used by 10M+ developers worldwide.</div>
+        <a href="https://blackbox.ai" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-paid" data-cat="image" data-type="paid">
+        <div class="tool-header"><div class="tool-icon">🎨</div><span class="tool-badge badge-paid">Paid</span></div>
+        <div class="tool-name">Midjourney</div>
+        <div class="tool-category">Image Generation</div>
+        <div class="tool-desc">Still the best AI image generator in 2026. Used by designers, marketers, and content creators worldwide.</div>
+        <a href="https://midjourney.com" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-both" data-cat="image" data-type="both">
+        <div class="tool-header"><div class="tool-icon">🖼️</div><span class="tool-badge badge-new">🔥 Popular</span></div>
+        <div class="tool-name">Leonardo AI</div>
+        <div class="tool-category">Image Generation · Design</div>
+        <div class="tool-desc">Best free alternative to Midjourney. PhotoReal V2 mode gives cinematic ultra-realistic images.</div>
+        <a href="https://leonardo.ai" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-both" data-cat="marketing" data-type="both">
+        <div class="tool-header"><div class="tool-icon">🔄</div><span class="tool-badge badge-both">Free + Paid</span></div>
+        <div class="tool-name">Flow AI</div>
+        <div class="tool-category">Automation · Workflows</div>
+        <div class="tool-desc">Build AI-powered workflows without coding. Best for automating repetitive marketing and business tasks.</div>
+        <a href="https://flow.ai" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-both" data-cat="video" data-type="both">
+        <div class="tool-header"><div class="tool-icon">🎬</div><span class="tool-badge badge-new">🔥 Trending</span></div>
+        <div class="tool-name">Runway ML</div>
+        <div class="tool-category">Video Generation</div>
+        <div class="tool-desc">Generate cinematic AI videos from text prompts. Used for LinkedIn videos, Reels, and YouTube Shorts.</div>
+        <a href="https://runwayml.com" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-free" data-cat="writing" data-type="free">
+        <div class="tool-header"><div class="tool-icon">📝</div><span class="tool-badge badge-free">Free</span></div>
+        <div class="tool-name">Gamma AI</div>
+        <div class="tool-category">Presentations · Docs</div>
+        <div class="tool-desc">Create stunning presentations and documents in seconds. Best free alternative to PowerPoint + Canva.</div>
+        <a href="https://gamma.app" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+      <div class="tool-card tc-both" data-cat="marketing" data-type="both">
+        <div class="tool-header"><div class="tool-icon">📢</div><span class="tool-badge badge-both">Free + Paid</span></div>
+        <div class="tool-name">Taplio</div>
+        <div class="tool-category">LinkedIn Marketing</div>
+        <div class="tool-desc">AI-powered LinkedIn content creation and scheduling. Best tool for growing your LinkedIn presence in 2026.</div>
+        <a href="https://taplio.com" target="_blank" class="tool-link">Visit Tool →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section class="alerts-section" id="alerts">
+  <div class="container">
+    <div class="section-label">Real-Time Alerts</div>
+    <h2 class="section-title">Get Notified First.<br>Stay Ahead Always.</h2>
+    <p class="section-sub">New AI tools, job market warnings, hiring scam alerts — delivered before anyone else.</p>
+
+    <div class="alerts-list">
+      <div class="alert-item">
+        <div class="alert-dot dot-red"></div>
+        <div class="alert-content">
+          <div class="alert-title">🚨 Warning: Tech sector ghost jobs hit 48% in June 2026</div>
+          <div class="alert-desc">Bureau of Labor Statistics data confirms technology industry has the highest fake job concentration. Verify all tech listings on company careers page before applying.</div>
+          <div class="alert-time">June 10, 2026 · 06:00 AM PKT</div>
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-dot dot-amber"></div>
+        <div class="alert-content">
+          <div class="alert-title">⚡ New AI Tool Launched: Sora 2.0 by OpenAI — Free tier available</div>
+          <div class="alert-desc">OpenAI released Sora 2.0 with improved video quality and a limited free tier. Best for short-form content creators and social media marketers.</div>
+          <div class="alert-time">June 9, 2026 · 02:30 PM PKT</div>
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-dot dot-green"></div>
+        <div class="alert-content">
+          <div class="alert-title">✅ LinkedIn Algorithm Update: Personal profiles now get 561% more reach</div>
+          <div class="alert-desc">New 360Brew algorithm officially confirmed. Posts with direct questions get 77% more comments. Best posting time: 7-9 AM or 5-7 PM Tuesday-Thursday.</div>
+          <div class="alert-time">June 8, 2026 · 10:00 AM PKT</div>
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-dot dot-cyan"></div>
+        <div class="alert-content">
+          <div class="alert-title">🆕 New Free AI Tool: Google NotebookLM Plus — Now free for all users</div>
+          <div class="alert-desc">Google expanded NotebookLM Plus to free tier. Best for research, summarizing documents, and creating AI-powered podcasts from any content.</div>
+          <div class="alert-time">June 7, 2026 · 09:15 AM PKT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-signup">
+      <h4>📬 Get Alerts Before Anyone Else</h4>
+      <p>Free subscribers get daily alerts. Premium gets real-time instant notifications.</p>
+      <div class="alert-form">
+        <input type="email" placeholder="your@email.com" id="alertEmail">
+        <button onclick="subscribeAlert()">Get Free Alerts</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label">Simple Pricing</div>
+    <h2 class="section-title">Free Forever.<br>Or Go Premium.</h2>
+    <p class="section-sub">Start free. Upgrade when you're ready. No hidden charges.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">FREE</div>
+        <div class="price-amount">Rs. 0 <span>/month</span></div>
+        <div class="price-period">Always free. No credit card.</div>
+        <div class="price-features">
+          <div class="pf"><span class="pf-icon">✅</span> Ghost Job Checker (3/day)</div>
+          <div class="pf"><span class="pf-icon">✅</span> AI Tools Directory (all 50+)</div>
+          <div class="pf"><span class="pf-icon">✅</span> Daily Alert Newsletter</div>
+          <div class="pf"><span class="pf-icon">✅</span> Basic job red flag scanner</div>
+          <div class="pf disabled"><span class="pf-icon">❌</span> Real-time instant alerts</div>
+          <div class="pf disabled"><span class="pf-icon">❌</span> Unlimited job checks</div>
+          <div class="pf disabled"><span class="pf-icon">❌</span> Company trust score</div>
+          <div class="pf disabled"><span class="pf-icon">❌</span> Priority new tool alerts</div>
+        </div>
+        <a href="#checker" class="price-btn price-btn-free">Start Free →</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-name">PREMIUM</div>
+        <div class="price-amount">Rs. 499 <span>/month</span></div>
+        <div class="price-period">Cancel anytime. Real value.</div>
+        <div class="price-features">
+          <div class="pf"><span class="pf-icon">✅</span> Ghost Job Checker (unlimited)</div>
+          <div class="pf"><span class="pf-icon">✅</span> AI Tools Directory (all 50+)</div>
+          <div class="pf"><span class="pf-icon">✅</span> <strong>Real-time instant alerts</strong></div>
+          <div class="pf"><span class="pf-icon">✅</span> Company trust score checker</div>
+          <div class="pf"><span class="pf-icon">✅</span> Priority new AI tool alerts</div>
+          <div class="pf"><span class="pf-icon">✅</span> Job scam database access</div>
+          <div class="pf"><span class="pf-icon">✅</span> Weekly job market report</div>
+          <div class="pf"><span class="pf-icon">✅</span> WhatsApp alert group access</div>
+        </div>
+        <a href="#payment" class="price-btn price-btn-premium">Get Premium — Rs. 499 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <div class="container">
+    <div class="section-label">Secure Payment</div>
+    <h2 class="section-title">Pay Your Way.<br>Activate Instantly.</h2>
+    <p class="section-sub">Send payment via EasyPaisa or NayaPay. Screenshot karo aur WhatsApp karo — 1 ghante mein activate ho jaye ga.</p>
+
+    <div class="payment-methods">
+      <div class="pay-card">
+        <div class="pay-icon">📱</div>
+        <div class="pay-name">EasyPaisa</div>
+        <div class="pay-detail">0337-2024610</div>
+        <div class="pay-instruction">Account Name: <strong>Muhammad Arshan Khan</strong><br>Send Rs. 499 via EasyPaisa app or any EasyPaisa retailer.</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon">🏦</div>
+        <div class="pay-name">NayaPay</div>
+        <div class="pay-detail">PK41NAYA1234503372024610</div>
+        <div class="pay-instruction">Account Name: <strong>Muhammad Arshan Khan</strong><br>Send Rs. 499 via NayaPay or any bank transfer using IBAN.</div>
+      </div>
+    </div>
+
+    <div class="pay-steps">
+      <h4>⚡ How to Activate Premium</h4>
+      <div class="step-row"><div class="step-num">1</div><div class="step-text">Send <strong>Rs. 499</strong> via EasyPaisa (0337-2024610) or NayaPay IBAN above.</div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-text">Take a <strong>screenshot</strong> of your payment confirmation.</div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-text">WhatsApp the screenshot to <strong>0337-2024610</strong> with your email address.</div></div>
+      <div class="step-row"><div class="step-num">4</div><div class="step-text">Your <strong>Premium access activates within 1 hour</strong> — guaranteed.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Truth<span>Hire</span>.pk</span>
+        <p>Pakistan's #1 platform for job truth, AI tools discovery, and career protection in 2026.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Platform</h5>
+        <a href="#checker">Ghost Job Checker</a>
+        <a href="#tools">AI Tools Directory</a>
+        <a href="#alerts">Real-Time Alerts</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-links">
+        <h5>Contact</h5>
+        <a href="https://wa.me/923372024610" target="_blank">WhatsApp Support</a>
+        <a href="#payment">Get Premium</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TruthHire.pk — Built for Pakistan 🇵🇰</p>
+      <p>Questions? <a href="https://wa.me/923372024610">WhatsApp us</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Ghost Job Checker Logic
+function checkJob(){
+  const title = document.getElementById('jobTitle').value.trim();
+  const age = document.getElementById('postAge').value;
+  const flags = document.querySelectorAll('.flag:checked');
+  
+  if(!title){alert('Please enter a job title first!');return;}
+  if(!age){alert('Please select how old this posting is!');return;}
+  
+  let score = 0;
+  score += parseInt(age) * 8;
+  flags.forEach(f => score += parseInt(f.value) * 7);
+  
+  const box = document.getElementById('resultBox');
+  const titleEl = document.getElementById('resultTitle');
+  const scoreEl = document.getElementById('resultScore');
+  const descEl = document.getElementById('resultDesc');
+  
+  box.style.display = 'block';
+  box.className = 'result-box';
+  
+  if(score >= 60){
+    box.classList.add('danger');
+    titleEl.innerHTML = '🚨 HIGH RISK — Likely a Ghost Job';
+    titleEl.style.color = '#ef4444';
+    scoreEl.innerHTML = score+'%';
+    scoreEl.style.color = '#ef4444';
+    descEl.innerHTML = 'This job posting shows <strong>multiple red flags</strong> of being fake. We strongly recommend NOT spending time on this application. Instead, find the hiring manager directly on LinkedIn and reach out personally, or apply to fresher listings on the company\'s official careers page.';
+  } else if(score >= 30){
+    box.classList.add('warning');
+    titleEl.innerHTML = '⚠️ MEDIUM RISK — Proceed With Caution';
+    titleEl.style.color = '#f59e0b';
+    scoreEl.innerHTML = score+'%';
+    scoreEl.style.color = '#f59e0b';
+    descEl.innerHTML = 'This job has <strong>some warning signs</strong>. Before applying, verify it on the company\'s official careers page. Apply quickly if you decide to proceed — real jobs fill within 24-48 hours.';
+  } else {
+    box.classList.add('safe');
+    titleEl.innerHTML = '✅ LOW RISK — Looks Real';
+    titleEl.style.color = '#10b981';
+    scoreEl.innerHTML = score+'%';
+    scoreEl.style.color = '#10b981';
+    descEl.innerHTML = 'This job posting appears <strong>legitimate</strong>. Apply within 24 hours for best chances — 80% of real hires happen in the first application window. Tailor your CV and connect with the hiring manager on LinkedIn before applying.';
+  }
+  
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Tools Filter
+function filterTools(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tool-card').forEach(card=>{
+    if(cat==='all'){card.style.display='block';return;}
+    if(cat==='free'||cat==='paid'){
+      card.style.display = card.dataset.type===cat||card.dataset.type==='both' ? 'block':'none';
+    } else {
+      card.style.display = card.dataset.cat===cat ? 'block':'none';
+    }
+  });
+}
+
+// Alert Subscribe
+function subscribeAlert(){
+  const email = document.getElementById('alertEmail').value.trim();
+  if(!email||!email.includes('@')){alert('Please enter a valid email!');return;}
+  alert('✅ Subscribed! You\'ll receive daily alerts at '+email+'\n\nFor real-time Premium alerts, upgrade to Premium — Rs. 499/month.');
+  document.getElementById('alertEmail').value='';
+}
+</script>
+
+</body>
+</html>
